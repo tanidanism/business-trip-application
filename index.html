@@ -9,9 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* =========================================================
-       基本スタイル & リセット
-       ========================================================= */
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
@@ -25,20 +22,14 @@
       --slate-800: #1e293b;
       --slate-900: #0f172a;
       --danger: #ef4444;
-      --danger-hover: #dc2626;
-      --success: #10b981;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: #f8fafc;
@@ -49,9 +40,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* =========================================================
-       ヘッダー・ツールバー
-       ========================================================= */
     .app-header {
       position: sticky;
       top: 0;
@@ -106,9 +94,6 @@
       gap: 8px;
     }
 
-    /* =========================================================
-       レイアウト & カード
-       ========================================================= */
     .container {
       max-width: 1080px;
       margin: 24px auto;
@@ -122,11 +107,6 @@
       box-shadow: var(--shadow-sm);
       margin-bottom: 20px;
       overflow: hidden;
-      transition: border-color 0.15s ease;
-    }
-
-    .card:hover {
-      border-color: var(--slate-300);
     }
 
     .card-header {
@@ -162,9 +142,7 @@
       font-weight: 700;
     }
 
-    .card-body {
-      padding: 20px;
-    }
+    .card-body { padding: 20px; }
 
     .grid-2 {
       display: grid;
@@ -178,24 +156,10 @@
       gap: 16px;
     }
 
-    .col-span-2 {
-      grid-column: span 2 / span 2;
-    }
+    .col-span-2 { grid-column: span 2 / span 2; }
 
-    .col-span-full {
-      grid-column: 1 / -1;
-    }
-
-    /* =========================================================
-       フォーム部品
-       ========================================================= */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
+    .form-group { margin-bottom: 14px; }
+    .form-group:last-child { margin-bottom: 0; }
 
     label {
       display: block;
@@ -205,10 +169,7 @@
       margin-bottom: 6px;
     }
 
-    .required {
-      color: var(--danger);
-      margin-left: 2px;
-    }
+    .required { color: var(--danger); margin-left: 2px; }
 
     input[type="text"],
     input[type="date"],
@@ -227,9 +188,7 @@
       transition: all 0.15s ease;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
@@ -241,12 +200,8 @@
       font-weight: 600;
     }
 
-    textarea {
-      min-height: 72px;
-      resize: vertical;
-    }
+    textarea { min-height: 72px; resize: vertical; }
 
-    /* クイックチップボタン */
     .chips-group {
       display: flex;
       flex-wrap: wrap;
@@ -263,21 +218,13 @@
       padding: 3px 10px;
       border-radius: 9999px;
       cursor: pointer;
-      transition: all 0.12s;
     }
 
-    .chip-btn:hover {
-      background: var(--slate-200);
-      color: var(--slate-900);
-    }
+    .chip-btn:hover { background: var(--slate-200); }
 
-    /* =========================================================
-       テーブルスタイル
-       ========================================================= */
     .table-responsive {
       width: 100%;
       overflow-x: auto;
-      border-radius: var(--radius-sm);
       border: 1px solid var(--slate-200);
     }
 
@@ -304,22 +251,6 @@
       background: #ffffff;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: #fbfcfd;
-    }
-
-    td input,
-    td select,
-    td textarea {
-      padding: 7px 9px;
-      font-size: 13px;
-    }
-
-    /* 金額セル */
     .amount-input-wrap {
       position: relative;
       display: flex;
@@ -331,7 +262,6 @@
       left: 10px;
       color: var(--slate-400);
       font-weight: bold;
-      font-size: 12px;
     }
 
     .amount-input-wrap input {
@@ -340,7 +270,6 @@
       font-weight: 600;
     }
 
-    /* 削除ボタン */
     .btn-icon-danger {
       background: transparent;
       border: none;
@@ -349,16 +278,10 @@
       padding: 6px 10px;
       border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
-      transition: all 0.15s;
     }
 
-    .btn-icon-danger:hover {
-      background: #fee2e2;
-      color: var(--danger);
-    }
+    .btn-icon-danger:hover { background: #fee2e2; color: var(--danger); }
 
-    /* 行追加フッター */
     .table-footer {
       display: flex;
       justify-content: space-between;
@@ -382,9 +305,6 @@
       color: var(--primary);
     }
 
-    /* =========================================================
-       ボタンスタイル
-       ========================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -397,48 +317,16 @@
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none;
       white-space: nowrap;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
-    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: white; border-color: var(--slate-300); color: var(--slate-700); }
+    .btn-secondary:hover { background: var(--slate-100); }
+    .btn-outline-primary { background: var(--primary-light); border-color: #bfdbfe; color: var(--primary); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: white;
-      border-color: var(--slate-300);
-      color: var(--slate-700);
-    }
-
-    .btn-secondary:hover {
-      background: var(--slate-100);
-      color: var(--slate-900);
-    }
-
-    .btn-outline-primary {
-      background: var(--primary-light);
-      border-color: #bfdbfe;
-      color: var(--primary);
-    }
-
-    .btn-outline-primary:hover {
-      background: #dbeafe;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-    }
-
-    /* 通知トースト */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -449,29 +337,15 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow);
       font-size: 13px;
-      font-weight: 500;
       display: none;
       z-index: 100;
-      animation: fadeIn 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================================
-       印刷専用帳票プレビュー (A4日本様式)
-       ========================================================= */
-    #printDocument {
-      display: none;
-    }
+    /* 印刷スタイル */
+    #printDocument { display: none; }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm 8mm;
-      }
+      @page { size: A4 portrait; margin: 10mm 10mm; }
 
       body {
         background: #ffffff !important;
@@ -480,31 +354,23 @@
         line-height: 1.35 !important;
       }
 
-      .app-header,
-      .container,
-      .toast,
-      .no-print {
-        display: none !important;
-      }
+      .app-header, .container, .toast, .no-print { display: none !important; }
 
       #printDocument {
         display: block !important;
         width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
       }
 
       .print-table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 8px;
-        font-size: 8pt;
+        font-size: 8.5pt;
       }
 
-      .print-table th,
-      .print-table td {
+      .print-table th, .print-table td {
         border: 1px solid #333;
-        padding: 4px 6px;
+        padding: 5px 8px;
         vertical-align: middle;
       }
 
@@ -514,57 +380,26 @@
         text-align: left;
       }
 
-      .print-hanko {
-        border-collapse: collapse;
-        font-size: 7.5pt;
-        text-align: center;
-        float: right;
-      }
-
-      .print-hanko th,
-      .print-hanko td {
-        border: 1px solid #333;
-        width: 46px;
-      }
-
-      .print-hanko td {
-        height: 48px;
-        vertical-align: bottom;
-        color: #999;
-        font-size: 7pt;
-      }
-
       .print-section-title {
-        font-size: 9pt;
+        font-size: 9.5pt;
         font-weight: bold;
         background: #e5e5e5;
         border-left: 4px solid #000;
-        padding: 2px 6px;
-        margin: 8px 0 4px;
+        padding: 3px 8px;
+        margin: 10px 0 4px;
       }
     }
 
-    /* スマホ画面対応 */
     @media (max-width: 768px) {
-      .grid-2,
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .col-span-2 {
-        grid-column: auto;
-      }
-      .header-meta {
-        display: none;
-      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .col-span-2 { grid-column: auto; }
+      .header-meta { display: none; }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- ==========================================
-       固定ヘッダー・ツールバー
-       ========================================== -->
+  <!-- ヘッダー -->
   <header class="app-header">
     <div class="header-inner">
       <div style="display: flex; align-items: center; gap: 12px;">
@@ -580,34 +415,20 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleData()">
-          サンプル入力
-        </button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="saveData()">
-          一時保存
-        </button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="clearData()">
-          クリア
-        </button>
-        <button type="button" class="btn btn-primary" onclick="printApplication()">
-          PDF出力 / 印刷
-        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleData()">サンプル入力</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="saveData()">一時保存</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="clearData()">クリア</button>
+        <button type="button" class="btn btn-primary" onclick="printApplication()">PDF出力 / 印刷</button>
       </div>
     </div>
   </header>
 
-  <!-- ==========================================
-       入力フォームエリア
-       ========================================== -->
+  <!-- フォーム -->
   <div class="container">
-
     <!-- 1. 申請者・研究情報 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">
-          <span class="card-step-num">1</span>
-          申請者・研究情報
-        </h2>
+        <h2 class="card-title"><span class="card-step-num">1</span>申請者・研究情報</h2>
         <span style="font-size: 12px; color: var(--slate-600);">基本情報の入力</span>
       </div>
       <div class="card-body">
@@ -616,7 +437,6 @@
             <label for="applicationDate">申請日 <span class="required">*</span></label>
             <input id="applicationDate" type="date">
           </div>
-
           <div class="form-group">
             <label for="tripType">出張区分 <span class="required">*</span></label>
             <div class="chips-group">
@@ -660,24 +480,21 @@
     <!-- 2. 出張内容・日程 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">
-          <span class="card-step-num">2</span>
-          出張内容・日程
-        </h2>
+        <h2 class="card-title"><span class="card-step-num">2</span>出張内容・日程</h2>
         <span id="badgeDuration" class="badge-pill">0泊0日</span>
       </div>
       <div class="card-body">
         <div class="grid-3">
           <div class="form-group">
-            <label for="businessLocation">用務地（都道府県・都市名） <span class="required">*</span></label>
+            <label for="businessLocation">用務地 <span class="required">*</span></label>
             <input id="businessLocation" type="text" placeholder="例: 京都府京都市">
           </div>
           <div class="form-group">
-            <label for="businessDestination">用務先（機関名・施設名） <span class="required">*</span></label>
+            <label for="businessDestination">用務先 <span class="required">*</span></label>
             <input id="businessDestination" type="text" placeholder="例: 国立京都国際会館 / ○○大学">
           </div>
           <div class="form-group">
-            <label for="accommodation">宿泊場所（日帰りの場合は日帰り）</label>
+            <label for="accommodation">宿泊場所</label>
             <input id="accommodation" type="text" placeholder="例: ○○ホテル（または日帰り）">
           </div>
         </div>
@@ -687,7 +504,6 @@
           <input id="purpose" type="text" placeholder="例: 2026年度人工知能学会での研究口頭発表および共同研究打ち合わせ">
         </div>
 
-        <!-- 日程カード -->
         <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 14px; margin: 16px 0;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
             <span style="font-size: 12px; font-weight: 700; color: var(--slate-700);">出張日程・期間</span>
@@ -729,11 +545,11 @@
         <div class="grid-2" style="margin-top: 10px;">
           <div class="form-group">
             <label for="reason">申請理由・必要性 <span class="required">*</span></label>
-            <textarea id="reason" rows="3" placeholder="出張が必要である具体的な理由、オンライン開催では代替できない事情などを記入"></textarea>
+            <textarea id="reason" rows="3" placeholder="出張が必要である具体的な理由を記入"></textarea>
           </div>
           <div class="form-group">
-            <label for="remarks">備考・特記事項（予算支出元など）</label>
-            <textarea id="remarks" rows="3" placeholder="例: 旅費は科研費基盤(B)より支出。領収書原本は帰着後3日以内に提出。"></textarea>
+            <label for="remarks">備考・特記事項</label>
+            <textarea id="remarks" rows="3" placeholder="例: 旅費は科研費基盤(B)より支出。"></textarea>
           </div>
         </div>
       </div>
@@ -742,17 +558,10 @@
     <!-- 3. 行程表 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">
-          <span class="card-step-num">3</span>
-          行程表
-        </h2>
+        <h2 class="card-title"><span class="card-step-num">3</span>行程表</h2>
         <div style="display: flex; gap: 8px;">
-          <button type="button" class="btn btn-outline-primary btn-sm" onclick="syncDatesToSchedule()">
-            日程から自動展開
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="addScheduleRow()">
-            ＋ 行を追加
-          </button>
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="syncDatesToSchedule()">日程から自動展開</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addScheduleRow()">＋ 行を追加</button>
         </div>
       </div>
       <div class="card-body" style="padding: 0;">
@@ -764,7 +573,7 @@
                 <th style="width: 20%;">出発地</th>
                 <th style="width: 23%;">到着地・用務先</th>
                 <th style="width: 15%;">交通手段</th>
-                <th style="width: 19%;">用務内容・業務詳細</th>
+                <th style="width: 19%;">用務内容</th>
                 <th style="width: 6%; text-align: center;">操作</th>
               </tr>
             </thead>
@@ -773,9 +582,7 @@
         </div>
         <div class="table-footer">
           <span style="font-size: 12px; color: var(--slate-600);" id="scheduleCount">0 件登録済み</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="addScheduleRow()">
-            ＋ 行程を追加
-          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addScheduleRow()">＋ 行程を追加</button>
         </div>
       </div>
     </section>
@@ -783,13 +590,8 @@
     <!-- 4. 概算経費明細 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">
-          <span class="card-step-num">4</span>
-          概算経費明細
-        </h2>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="addExpenseRow()">
-          ＋ 経費を追加
-        </button>
+        <h2 class="card-title"><span class="card-step-num">4</span>概算経費明細</h2>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addExpenseRow()">＋ 経費を追加</button>
       </div>
       <div class="card-body" style="padding: 0;">
         <div class="chips-group" style="padding: 12px 16px 4px; background: #fffdfa; border-bottom: 1px solid var(--slate-200);">
@@ -797,7 +599,7 @@
           <button type="button" class="chip-btn" onclick="addExpenseRow('交通費', 0, '新幹線指定席往復')">＋ 交通費</button>
           <button type="button" class="chip-btn" onclick="addExpenseRow('宿泊費', 0, '1泊朝食付')">＋ 宿泊費</button>
           <button type="button" class="chip-btn" onclick="addExpenseRow('日当', 0, '出張日当規定')">＋ 日当</button>
-          <button type="button" class="chip-btn" onclick="addExpenseRow('学会参加費', 0, '事前早期割引登録')">＋ 学会参加費</button>
+          <button type="button" class="chip-btn" onclick="addExpenseRow('学会参加費', 0, '事前割引登録')">＋ 学会参加費</button>
         </div>
 
         <div class="table-responsive">
@@ -819,57 +621,33 @@
             <span>概算合計金額:</span>
             <span class="total-amount">¥<span id="totalDisplay">0</span></span>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="addExpenseRow()">
-            ＋ 経費を追加
-          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addExpenseRow()">＋ 経費を追加</button>
         </div>
       </div>
     </section>
-
   </div>
 
-  <!-- ==========================================
-       印刷専用 A4 レイアウト
-       ========================================== -->
+  <!-- 印刷用 A4 帳票（押印枠削除済み） -->
   <div id="printDocument">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 12px;">
       <div>
-        <h1 style="font-size: 18pt; letter-spacing: 2px; margin: 0;">出 張 申 請 書</h1>
-        <div style="font-size: 8pt; color: #444;">（兼 旅費概算伺い）</div>
+        <h1 style="font-size: 20pt; letter-spacing: 2px; margin: 0;">出 張 申 請 書</h1>
+        <div style="font-size: 8.5pt; color: #444; margin-top: 2px;">（兼 旅費概算伺い）</div>
       </div>
 
-      <div style="display: flex; gap: 12px; align-items: center;">
-        <div style="text-align: right; font-size: 8pt;">
-          <div>申請日: <span id="pAppDate"></span></div>
-          <div>区分: <strong id="pTripType"></strong></div>
-        </div>
-
-        <table class="print-hanko">
-          <thead>
-            <tr>
-              <th>承認</th>
-              <th>審査</th>
-              <th>担当</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>印</td>
-              <td>印</td>
-              <td>印</td>
-            </tr>
-          </tbody>
-        </table>
+      <div style="text-align: right; font-size: 8.5pt; line-height: 1.6;">
+        <div>申請日: <strong id="pAppDate"></strong></div>
+        <div>出張区分: <strong id="pTripType" style="padding: 1px 6px; border: 1px solid #999; border-radius: 3px;"></strong></div>
       </div>
     </div>
 
     <div class="print-section-title">1. 申請者・研究情報</div>
     <table class="print-table">
       <tr>
-        <th style="width: 15%;">申請者氏名</th>
-        <td style="width: 35%; font-weight: bold;" id="pApplicant"></td>
-        <th style="width: 15%;">所属 / 役職</th>
-        <td style="width: 35%;" id="pDept"></td>
+        <th style="width: 16%;">申請者氏名</th>
+        <td style="width: 34%; font-weight: bold;" id="pApplicant"></td>
+        <th style="width: 16%;">所属 / 役職</th>
+        <td style="width: 34%;" id="pDept"></td>
       </tr>
       <tr>
         <th>研究種目/財源</th>
@@ -882,14 +660,14 @@
     <div class="print-section-title">2. 出張概要</div>
     <table class="print-table">
       <tr>
-        <th style="width: 15%;">出張期間</th>
+        <th style="width: 16%;">出張期間</th>
         <td colspan="3" style="font-weight: bold;" id="pDuration"></td>
       </tr>
       <tr>
-        <th style="width: 15%;">用務地</th>
-        <td style="width: 35%;" id="pLocation"></td>
-        <th style="width: 15%;">用務先</th>
-        <td style="width: 35%; font-weight: bold;" id="pDestination"></td>
+        <th style="width: 16%;">用務地</th>
+        <td style="width: 34%;" id="pLocation"></td>
+        <th style="width: 16%;">用務先</th>
+        <td style="width: 34%; font-weight: bold;" id="pDestination"></td>
       </tr>
       <tr>
         <th>宿泊場所</th>
@@ -935,7 +713,7 @@
       <tfoot>
         <tr style="font-weight: bold; background: #f9f9f9;">
           <td style="text-align: right;">合計概算額</td>
-          <td style="text-align: right; font-size: 9pt;" id="pTotalAmount">¥0</td>
+          <td style="text-align: right; font-size: 9.5pt;" id="pTotalAmount">¥0</td>
           <td colspan="2" style="font-size: 7.5pt; color: #555;">※ 確定金額は帰着後、領収書原本に基づき精算します。</td>
         </tr>
       </tfoot>
@@ -943,20 +721,17 @@
 
     <div id="pRemarksWrap" style="display: none;">
       <div class="print-section-title">5. 備考・特記事項</div>
-      <div style="border: 1px solid #333; padding: 4px 6px; font-size: 8pt; white-space: pre-wrap;" id="pRemarks"></div>
+      <div style="border: 1px solid #333; padding: 5px 8px; font-size: 8pt; white-space: pre-wrap;" id="pRemarks"></div>
     </div>
 
-    <div style="margin-top: 12px; font-size: 7pt; color: #666; display: flex; justify-content: space-between; border-top: 1px solid #ccc; padding-top: 4px;">
-      <span>※ 出張終了後は速やかに旅費精算書を作成し、領収書を添付して経理係へ提出してください。</span>
+    <div style="margin-top: 12px; font-size: 7.5pt; color: #666; display: flex; justify-content: space-between; border-top: 1px solid #ccc; padding-top: 4px;">
+      <span>※ 出張終了後は速やかに旅費精算書を作成し、領収書原本を添付して提出してください。</span>
       <span id="pDocId"></span>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
-  <!-- ==========================================
-       JavaScript ロジック
-       ========================================== -->
   <script>
     const $ = id => document.getElementById(id);
 
@@ -982,33 +757,18 @@
       setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
 
-    // ==========================================
-    // 行程表 操作
-    // ==========================================
     function addScheduleRow(data = {}) {
       const tbody = $('scheduleTable').querySelector('tbody');
       const tr = document.createElement('tr');
       const dateVal = data.date || $('startDate').value || getTodayString();
 
       tr.innerHTML = `
-        <td>
-          <input type="date" value="${dateVal}" class="sch-date">
-        </td>
-        <td>
-          <input type="text" value="${data.departure || ''}" placeholder="例: 東京（自宅）" class="sch-dept">
-        </td>
-        <td>
-          <input type="text" value="${data.arrival || ''}" placeholder="例: 京都駅 / 会場" class="sch-arr">
-        </td>
-        <td>
-          <input type="text" value="${data.transport || ''}" placeholder="例: 新幹線" class="sch-trans">
-        </td>
-        <td>
-          <input type="text" value="${data.activity || ''}" placeholder="例: 学会発表・研究打合せ" class="sch-act">
-        </td>
-        <td style="text-align: center;">
-          <button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove(); updateScheduleCount();">削除</button>
-        </td>
+        <td><input type="date" value="${dateVal}" class="sch-date"></td>
+        <td><input type="text" value="${data.departure || ''}" placeholder="例: 東京（自宅）" class="sch-dept"></td>
+        <td><input type="text" value="${data.arrival || ''}" placeholder="例: 京都駅 / 会場" class="sch-arr"></td>
+        <td><input type="text" value="${data.transport || ''}" placeholder="例: 新幹線" class="sch-trans"></td>
+        <td><input type="text" value="${data.activity || ''}" placeholder="例: 学会発表・研究打合せ" class="sch-act"></td>
+        <td style="text-align: center;"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove(); updateScheduleCount();">削除</button></td>
       `;
       tbody.appendChild(tr);
       updateScheduleCount();
@@ -1019,32 +779,21 @@
       $('scheduleCount').textContent = `${count} 件登録済み`;
     }
 
-    // ==========================================
-    // 経費明細 操作 & 自動計算
-    // ==========================================
     function addExpenseRow(category = '交通費', amount = 0, note = '', receipt = true) {
       const tbody = $('expenseTable').querySelector('tbody');
       const tr = document.createElement('tr');
 
       tr.innerHTML = `
-        <td>
-          <input type="text" value="${category}" placeholder="例: 交通費" class="exp-cat">
-        </td>
+        <td><input type="text" value="${category}" placeholder="例: 交通費" class="exp-cat"></td>
         <td>
           <div class="amount-input-wrap">
             <span class="yen-symbol">¥</span>
             <input type="number" min="0" step="10" value="${amount || ''}" placeholder="0" class="exp-amount" oninput="calcTotal()">
           </div>
         </td>
-        <td>
-          <input type="text" value="${note}" placeholder="例: 東京〜京都 往復新幹線指定席" class="exp-note">
-        </td>
-        <td style="text-align: center;">
-          <input type="checkbox" ${receipt ? 'checked' : ''} class="exp-receipt" style="width: auto;">
-        </td>
-        <td style="text-align: center;">
-          <button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove(); calcTotal();">削除</button>
-        </td>
+        <td><input type="text" value="${note}" placeholder="例: 東京〜京都 往復新幹線指定席" class="exp-note"></td>
+        <td style="text-align: center;"><input type="checkbox" ${receipt ? 'checked' : ''} class="exp-receipt" style="width: auto;"></td>
+        <td style="text-align: center;"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove(); calcTotal();">削除</button></td>
       `;
       tbody.appendChild(tr);
       calcTotal();
@@ -1060,9 +809,6 @@
       $('headerTotal').textContent = '¥' + formatted;
     }
 
-    // ==========================================
-    // 日付・日数 自動計算
-    // ==========================================
     function calcDays() {
       const start = $('startDate').value;
       const end = $('endDate').value;
@@ -1079,7 +825,6 @@
         const nights = Math.max(0, diff - 1);
         label = diff === 1 ? '日帰り (1日間)' : `${nights}泊${diff}日`;
       }
-
       $('days').value = label;
       $('headerDuration').textContent = label;
       $('badgeDuration').textContent = label;
@@ -1090,7 +835,6 @@
       const s = new Date(start);
       const e = new Date(s);
       e.setDate(e.getDate() + (days - 1));
-
       $('startDate').value = start;
       $('endDate').value = e.toISOString().slice(0, 10);
       calcDays();
@@ -1137,25 +881,14 @@
       showToast(`${idx}日分の行程表を生成しました`);
     }
 
-    // ==========================================
-    // ヘルパークイック入力
-    // ==========================================
-    function setTripType(val) {
-      $('tripType').value = val;
-    }
+    function setTripType(val) { $('tripType').value = val; }
 
     function addTransport(tag) {
       const inp = $('transportation');
-      if (!inp.value) {
-        inp.value = tag;
-      } else if (!inp.value.includes(tag)) {
-        inp.value += '・' + tag;
-      }
+      if (!inp.value) { inp.value = tag; }
+      else if (!inp.value.includes(tag)) { inp.value += '・' + tag; }
     }
 
-    // ==========================================
-    // サンプルデータ読み込み
-    // ==========================================
     function loadSampleData() {
       const today = getTodayString();
       const end = new Date();
@@ -1169,7 +902,6 @@
       $('researchType').value = '科学研究費 基盤研究(B)';
       $('researchTheme').value = '自律型対話エージェントにおける推論モデルの高速化と最適化基盤';
       $('tripType').value = '国内出張';
-
       $('businessLocation').value = '京都府京都市';
       $('businessDestination').value = '国立京都国際会館 / 京都大学';
       $('accommodation').value = '京都センチュリーホテル（2泊）';
@@ -1177,19 +909,17 @@
       $('startDate').value = today;
       $('endDate').value = endStr;
       $('transportation').value = '新幹線(のぞみ)・地下鉄';
-      $('reason').value = '本研究課題の主たる成果について全国大会にて口頭発表を行い、最新の動向調査を行うとともに、共同研究先の研究グループと次期プロトタイプ仕様の策定ミーティングを対面で実施するため。';
+      $('reason').value = '本研究課題の成果について口頭発表を行い、共同研究先の研究グループと次期プロトタイプ仕様の対面策定を行うため。';
       $('remarks').value = '旅費は科研費基盤(B)課題番号22H00000より支出。領収書原本は帰着後3日以内に提出。';
 
       calcDays();
 
-      // 行程
       const tbodyS = $('scheduleTable').querySelector('tbody');
       tbodyS.innerHTML = '';
-      addScheduleRow({ date: today, departure: '品川駅', arrival: '京都駅 / 会館', transport: '新幹線(のぞみ)', activity: '移動・学会受付およびオープニングセッション聴講' });
-      addScheduleRow({ date: '', departure: 'ホテル', arrival: '国立京都国際会館', transport: '地下鉄', activity: '午前の部にて研究論文口頭発表、午後質疑応答' });
-      addScheduleRow({ date: endStr, departure: '京都駅', arrival: '東京駅 / 帰着', transport: '新幹線(のぞみ)', activity: '共同研究先と打合せ後、帰路移動' });
+      addScheduleRow({ date: today, departure: '品川駅', arrival: '京都駅 / 会館', transport: '新幹線(のぞみ)', activity: '移動・学会受付およびセッション聴講' });
+      addScheduleRow({ date: '', departure: 'ホテル', arrival: '国立京都国際会館', transport: '地下鉄', activity: '午前の部にて研究論文発表、午後共同研究打合せ' });
+      addScheduleRow({ date: endStr, departure: '京都駅', arrival: '東京駅 / 帰着', transport: '新幹線(のぞみ)', activity: '総括ミーティング後、帰路移動' });
 
-      // 経費
       const tbodyE = $('expenseTable').querySelector('tbody');
       tbodyE.innerHTML = '';
       addExpenseRow('交通費', 28740, '品川〜京都 往復新幹線（指定席EX予約）', true);
@@ -1200,9 +930,6 @@
       showToast('サンプルデータを入力しました');
     }
 
-    // ==========================================
-    // 一時保存 & 復元 (localStorage)
-    // ==========================================
     function collectFormData() {
       const schedules = [...document.querySelectorAll('#scheduleTable tbody tr')].map(tr => ({
         date: tr.querySelector('.sch-date').value,
@@ -1280,9 +1007,7 @@
 
         calcTotal();
         return true;
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     function clearData() {
@@ -1292,13 +1017,9 @@
       }
     }
 
-    // ==========================================
-    // 印刷・PDF出力 (A4帳票へ同期)
-    // ==========================================
     function printApplication() {
       saveData();
 
-      // 印刷用HTML要素へデータをマッピング
       $('pAppDate').textContent = formatJapaneseDate($('applicationDate').value);
       $('pTripType').textContent = $('tripType').value || '国内出張';
       $('pApplicant').textContent = $('applicant').value || '—';
@@ -1316,7 +1037,6 @@
       $('pPurpose').textContent = $('purpose').value || '—';
       $('pReason').textContent = $('reason').value || '—';
 
-      // 備考
       if ($('remarks').value.trim()) {
         $('pRemarks').textContent = $('remarks').value;
         $('pRemarksWrap').style.display = 'block';
@@ -1324,7 +1044,6 @@
         $('pRemarksWrap').style.display = 'none';
       }
 
-      // 行程表
       const pSchedBody = $('pScheduleTable').querySelector('tbody');
       pSchedBody.innerHTML = '';
       document.querySelectorAll('#scheduleTable tbody tr').forEach(tr => {
@@ -1339,7 +1058,6 @@
         pSchedBody.appendChild(ptr);
       });
 
-      // 経費明細
       const pExpBody = $('pExpenseTable').querySelector('tbody');
       pExpBody.innerHTML = '';
       let sum = 0;
@@ -1358,13 +1076,9 @@
       $('pTotalAmount').textContent = '¥' + sum.toLocaleString();
       $('pDocId').textContent = '管理番号: TRP-' + ($('applicationDate').value || '').replace(/-/g, '');
 
-      // ブラウザの印刷ダイアログを起動
       window.print();
     }
 
-    // ==========================================
-    // 初期化
-    // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
       if (!loadSavedData()) {
         $('applicationDate').value = getTodayString();
